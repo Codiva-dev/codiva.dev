@@ -86,6 +86,8 @@ const CAREER_RESERVED = new Set([
   'calendar',
   'asignaciones',
   'pendientes',
+  'boveda',
+  'alta-personal',
   'q',
   'p',
   'entrevistas',
@@ -452,14 +454,23 @@ export async function middleware(request: NextRequest) {
         url.pathname = `/ops${pathname}`;
       }
       const rewritten = withSessionCookies(sessionResponse, NextResponse.rewrite(url));
-      if (/\/p\/[^/]+\/sitio\/?$/.test(pathname) || /\/ops\/p\/[^/]+\/sitio\/?$/.test(pathname)) {
+      if (
+        /\/p\/[^/]+\/sitio\/?$/.test(pathname) ||
+        /\/ops\/p\/[^/]+\/sitio\/?$/.test(pathname) ||
+        pathname === '/boveda' ||
+        pathname.startsWith('/boveda/')
+      ) {
         rewritten.headers.set('Cache-Control', 'private, no-store');
         rewritten.headers.set('Pragma', 'no-cache');
       }
       return rewritten;
     }
 
-    if (/\/ops\/p\/[^/]+\/sitio\/?$/.test(pathname)) {
+    if (
+      /\/ops\/p\/[^/]+\/sitio\/?$/.test(pathname) ||
+      pathname === '/ops/boveda' ||
+      pathname.startsWith('/ops/boveda/')
+    ) {
       sessionResponse.headers.set('Cache-Control', 'private, no-store');
       sessionResponse.headers.set('Pragma', 'no-cache');
     }

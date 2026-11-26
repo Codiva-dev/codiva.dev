@@ -30,6 +30,7 @@ export const OPS_SEARCH_NAV: OpsSearchNavItem[] = [
   { href: '/organizations', labelKey: 'ops.nav.organizations', capability: 'organizations' },
   { href: '/users', labelKey: 'ops.nav.users', capability: 'portal_users' },
   { href: '/tickets', labelKey: 'ops.nav.tickets', capability: 'tickets' },
+  { href: '/boveda', labelKey: 'ops.nav.boveda', capability: 'vault' },
   { href: '/team', labelKey: 'ops.nav.team', capability: ['team', 'careers_review'] },
   { href: '/settings', labelKey: 'ops.nav.settings', capability: 'settings_profile' },
 ];

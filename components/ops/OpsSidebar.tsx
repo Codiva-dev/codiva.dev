@@ -17,6 +17,7 @@ import {
   Kanban,
   ListTodo,
   CalendarDays,
+  KeyRound,
   PanelLeftClose,
 } from 'lucide-react';
 import { canAny, type Capability, type PermissionSubject } from '@/lib/ops/permissions';
@@ -41,6 +42,7 @@ const NAV: {
   { href: '/organizations', labelKey: 'ops.nav.organizations', icon: Building2, capability: 'organizations' },
   { href: '/users', labelKey: 'ops.nav.users', icon: ContactRound, capability: 'portal_users' },
   { href: '/tickets', labelKey: 'ops.nav.tickets', icon: Ticket, capability: 'tickets' },
+  { href: '/boveda', labelKey: 'ops.nav.boveda', icon: KeyRound, capability: 'vault' },
   { href: '/team', labelKey: 'ops.nav.team', icon: UserCog, capability: ['team', 'careers_review'] },
   { href: '/settings', labelKey: 'ops.nav.settings', icon: Settings, capability: 'settings_profile' },
 ];

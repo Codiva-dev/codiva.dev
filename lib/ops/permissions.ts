@@ -25,7 +25,9 @@ export type Capability =
   | 'saas_licenses'
   | 'settings_profile'
   | 'assignments'
-  | 'assignments_manage';
+  | 'assignments_manage'
+  | 'vault'
+  | 'vault_manage';
 
 export const ALL_CAPABILITIES = [
   'leads',
@@ -53,6 +55,8 @@ export const ALL_CAPABILITIES = [
   'settings_profile',
   'assignments',
   'assignments_manage',
+  'vault',
+  'vault_manage',
 ] as const satisfies readonly Capability[];
 
 export const CAPABILITY_GROUPS = [
@@ -71,7 +75,7 @@ export const CAPABILITY_GROUPS = [
   },
   {
     id: 'workspace',
-    capabilities: ['team', 'careers_review', 'legal_publish'] as const satisfies readonly Capability[],
+    capabilities: ['team', 'careers_review', 'legal_publish', 'vault', 'vault_manage'] as const satisfies readonly Capability[],
   },
   {
     id: 'projects',
@@ -123,6 +127,7 @@ export const ROLE_CAPABILITY_LIST: Record<StaffRole, readonly Capability[]> = {
     'assignments',
     'assignments_manage',
     'saas_licenses',
+    'vault',
   ],
   dev: [
     'sprints_update_own',
@@ -133,6 +138,7 @@ export const ROLE_CAPABILITY_LIST: Record<StaffRole, readonly Capability[]> = {
     'tickets',
     'settings_profile',
     'assignments',
+    'vault',
   ],
 };
 
@@ -239,6 +245,7 @@ export const NAV_CAPABILITY: Record<string, Capability | null> = {
   '/organizations': 'organizations',
   '/users': 'portal_users',
   '/tickets': 'tickets',
+  '/boveda': 'vault',
   '/team': 'careers_review',
   '/settings': 'settings_profile',
 };
